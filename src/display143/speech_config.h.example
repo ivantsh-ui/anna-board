@@ -1,0 +1,24 @@
+// GENERATED LOCALLY -- not committed.
+//
+// The pet's Wi-Fi credentials and the address of the rig service on your
+// LAN (speech, mute state and OTA all live on that one address). Copy
+// this file to src/display143/speech_config.h and fill in the values,
+// or run tools/make_speech_config.sh.
+//
+// With no such header the firmware still builds and runs, just quietly:
+// the face works, the pet does not speak and does not update.
+#pragma once
+
+#define WIFI_SSID "CHANGE-ME"
+#define WIFI_PASS "CHANGE-ME"
+
+// Where the rig service is listening (the firmware default port is
+// 8765). This is YOUR rig's address on YOUR LAN -- there is no
+// universal value.
+#define TTS_HOST "CHANGE-ME"
+#define TTS_PORT 8765
+
+// Optional: the rig's DNS hostname. When defined, the board resolves
+// the rig by name through the router and survives DHCP lease changes;
+// TTS_HOST is then only the last-resort fallback.
+//#define TTS_HOSTNAME "your-rig-hostname"

@@ -1,0 +1,37 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# 8MB layout for the Waveshare ESP32-S3-Touch-AMOLED-1.43C (N8R8).
+#
+# The OTA layout. Compared with the old table, ONE thing changed and
+# one thing did not:
+#
+#   nvs       0x009000   16KB   WiFi + panel calibration (cal_data/cal_mac)
+#   otadata   0x00d000    8KB   which app slot the bootloader boots
+#   phy_init  0x00f000    4KB
+#   app0      0x020000  2560KB  the application (builds at ~1.06MB)
+#   app1      0x2a0000  2560KB  the update slot -- NEW
+#   spiffs    0x520000  2880KB  LittleFS, holds the face sprite sheets
+#   coredump  0x7f0000   64KB
+#
+# WHAT DID NOT CHANGE: app0 keeps its offset (0x20000) and its size
+# (0x280000). That is the point of putting app1 AFTER app0 rather than
+# before it -- the running image stays valid, so a repartition for OTA
+# needs no erase and cannot brick the board. The bootloader picks
+# between the two slots using the otadata partition, and
+# CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE is set in the framework, so a
+# new image that does not confirm itself is rolled back to app0.
+#
+# The 1.43C firmware mounts NO filesystem, so the spiffs region is
+# spare on THIS board -- it is the space the app1 slot comes from.
+# (The sprite sheets and the LittleFS packer belong to the other
+# project, the M5Stack anna-pet env.)
+#
+# app1 is 2560KB, the same size as app0, because the Update library
+# writes into it with the app's own image and the bootloader expects
+# the two slots to match.
+nvs,      data, nvs,     0x9000,  0x4000,
+otadata,  data, ota,     0xd000,  0x2000,
+phy_init, data, phy,     0xf000,  0x1000,
+app0,     app,  ota_0,   0x20000, 0x280000,
+app1,     app,  ota_1,   0x2a0000,0x280000,
+spiffs,   data, spiffs,  0x520000,0x2d0000,
+coredump, data, coredump,0x7f0000,0x10000,

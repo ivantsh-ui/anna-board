@@ -1,0 +1,15 @@
+# Private credentials and device state -- never commit
+.env
+.env.*
+!.env.example
+src/display143/speech_config.h
+*.pem
+*.key
+
+# Build artifacts and caches
+.pio/
+.venv/
+__pycache__/
+*.pyc
+compile_commands.json
+.DS_Store
