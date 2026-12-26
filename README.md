@@ -1,5 +1,9 @@
 # Anna Board
 
+<p align="center">
+  <img src="docs/images/anna-board.jpg" alt="Anna board desk-pet" width="420">
+</p>
+
 Desk-pet firmware for the **Waveshare ESP32-S3-Touch-AMOLED-1.43C**: an
 expressive 466x466 round-AMOLED face with capacitive touch, speaker +
 microphone, Wi-Fi speech sourced from a LAN rig service, and OTA updates
@@ -18,21 +22,42 @@ project (MIT). Firmware version: `0.1.57-amoled143`.
 - I2S speaker output + microphone input
 - Board details: `docs/ESP32-S3-AMOLED-1.43C.md`
 
-## What it does
+## What Anna can do
 
-- Animated pet face at up to 24 fps — moods, blinks, gaze, mouth shapes.
-  Speech uses partial-panel pushes (mouth/eye bands) so the QSPI wire
-  stays cheap; full-frame pushes only happen on state changes.
-- Speech: polls the rig for the next line, streams PCM to the speaker,
-  and lip-syncs from per-word timing delivered with the audio.
-- Touch: tap / double-tap / long-press interactions; the double-tap
-  plays a two-tone chirp.
-- Mute state is owned by the rig; the face mirrors it (polled every 2 s)
-  and a long press toggles it.
-- OTA: checks the rig's firmware manifest every 15 minutes and pulls a
-  sha256-verified image into the `app1` slot, but only when the offered
-  version differs from the running one.
-- Battery monitoring, idle behavior, and a status strip.
+**Her face.** An expressive animated face on the 466x466 round AMOLED —
+a range of moods, blinks, gaze shifts and mouth shapes, drawn at up to
+24 fps. While she speaks the renderer pushes only the mouth/eye bands
+(partial-panel updates) so the QSPI wire stays cheap; the whole frame is
+repainted only when the mood changes.
+
+**Her voice.** She talks: the board polls the rig for the next line,
+streams PCM to the ES8311 speaker, and moves her mouth in time with the
+audio — lip-sync from the per-word timing the rig sends, so the mouth
+follows the words and not a fixed clock.
+
+**Touch.** The CST820 capacitive glass understands three gestures:
+
+- a **tap** — finger up within 250 ms, staying put;
+- a **double-tap** — she answers with a two-tone chirp;
+- a **long press** — toggles mute.
+
+**Mute.** Mute is owned by the rig; the face mirrors it (polled every
+2 s) and a long press toggles it. A failed mute read is never treated as
+"unmuted", so a dead rig can't accidentally unmute her.
+
+**Listening.** An ES7210 microphone samples the room. Voice activation
+exists but stays off by default — with it on she once answered her own
+voice through speaker crosstalk.
+
+**She keeps herself current.** Every 15 minutes she checks the rig's
+firmware manifest and pulls a sha256-verified image into the spare app
+slot — but only when the offered version actually differs from the one
+she's running.
+
+**Status.** A status strip above her face shows Wi-Fi bars, battery
+level, and a red `NO RIG` mark when the rig is unreachable — so a silent
+Anna is never mistaken for a broken one. A caption band below shows the
+line she's speaking.
 
 ## Rig service contract
 
