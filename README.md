@@ -62,8 +62,12 @@ the manifest contract, including the stale-image guard: it serves HTTP
 `platformio.ini`, so a board can never be offered an image the rig does
 not expect (which would make it re-update forever).
 
-The TTS engine itself is not part of this repo — any rig that speaks the
-same contract works.
+The reference rig serves speech with **Kokoro** — a fully local onnx
+text-to-speech engine, no cloud — behind a **Windows relay**. Neither the
+engine nor the relay ships here; the board only speaks the HTTP contract
+above, so any rig that implements it works. A dead relay reads the same as
+a down rig: polls are retried, and after several consecutive failures the
+glass shows `NO RIG` rather than the pet going silently quiet.
 
 ## Configure
 
