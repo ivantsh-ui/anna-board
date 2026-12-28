@@ -43,7 +43,7 @@
 // which meant a log line saying "resolved" proved nothing: the board
 // could have been using the compiled-in address all along.
 #ifndef TTS_HOST
-#define TTS_HOST "192.0.2.1"
+#define TTS_HOST "192.168.100.250"
 #endif
 #ifndef TTS_PORT
 #define TTS_PORT 8765
@@ -63,7 +63,7 @@
 // The name is overridable so a rig on another machine can be pointed
 // at without a recompile.
 #ifndef TTS_HOSTNAME
-#define TTS_HOSTNAME "YOUR-RIG-HOSTNAME"
+#define TTS_HOSTNAME "DESKTOP-BKB3467"
 #endif
 
 namespace speech143 {
@@ -278,10 +278,10 @@ bool loadRigHost();
 //
 // THE DNS SERVER IS THE INTERESTING PART.
 //
-// The resolver the board's own DHCP hands out often does NOT answer
-// for DHCP hostnames -- a query for the rig's name comes back empty.
-// The ROUTER (the gateway) does answer. So the board points itself at
-// the gateway and asks there.
+// The board's own DHCP hands out 192.168.100.100 as a resolver, and
+// that one does NOT answer for DHCP hostnames -- a query for the rig's
+// name comes back empty. The ROUTER at 192.168.100.1 does answer. So
+// the board points itself at the gateway and asks there.
 //
 // The gateway is found from the board's own DHCP (the router hands
 // itself out as the gateway), so nothing about the network is

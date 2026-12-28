@@ -11,7 +11,7 @@ over the same connection.
 
 This is the standalone anna-board port from the
 [StackChan Vibe Pet](https://github.com/ahuxxly/stackchan-vibe-pet)
-project (MIT). Firmware version: `0.1.57-amoled143`.
+project (MIT). Firmware version: `0.1.61-expr100`.
 
 ## Hardware
 
@@ -28,7 +28,10 @@ project (MIT). Firmware version: `0.1.57-amoled143`.
 a range of moods, blinks, gaze shifts and mouth shapes, drawn at up to
 24 fps. While she speaks the renderer pushes only the mouth/eye bands
 (partial-panel updates) so the QSPI wire stays cheap; the whole frame is
-repainted only when the mood changes.
+repainted only when the mood changes. The full expression catalog —
+141 named expressions (41 active + 100 available) — is documented in
+`docs/anna-expression-map.html`, a self-contained page with SVG previews
+of every face. Open it in a browser to see all of them.
 
 **Her voice.** She talks: the board polls the rig for the next line,
 streams PCM to the ES8311 speaker, and moves her mouth in time with the
@@ -132,7 +135,7 @@ src/display143/           drivers: CO5300 panel, CST820 touch, I2S audio,
                           speech client, OTA client
 src/display143_bringup/   main.cpp — face rendering, tasks, main loop
 src/FirmwareVersion.h     version stamp embedded in the image
-docs/                     board documentation
+docs/                     board documentation + expression map (HTML)
 scripts/                  flash + public-repo audit helpers
 tools/                    reference OTA router, speech-config generator
 ```

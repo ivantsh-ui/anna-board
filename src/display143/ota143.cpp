@@ -15,16 +15,7 @@
 #include <mbedtls/sha256.h>
 
 #include "../FirmwareVersion.h"
-// The rig port for the OTA endpoints comes from the same local speech
-// config the speech task uses (gitignored; see speech_config.h.example).
-// Without it the board still builds -- the fallback port matches
-// speech143.cpp's compiled-in default.
-#if __has_include("speech_config.h")
 #include "speech_config.h"
-#endif
-#ifndef TTS_PORT
-#define TTS_PORT 8765
-#endif
 
 namespace ota143 {
 namespace {

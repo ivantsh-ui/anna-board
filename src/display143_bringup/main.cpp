@@ -238,7 +238,107 @@ struct FaceSpec {
   X(35, Silly, "silly", Circle, Circle, 24, 24, 66, 14, 14, false, 0, 0, 0) \
   X(36, Cheerful, "cheerful", Circle, Circle, 24, 24, 68, 24, 0, false, 0, 0, 0) \
   X(37, Winking, "winking", Circle, Dash, 24, 24, 30, 20, 0, false, 0, 0, 0) \
-  X(38, Determined, "determined", Circle, Circle, 24, 24, 56, 12, 0, false, 124, 14, -8)
+  X(38, Determined, "determined", Circle, Circle, 24, 24, 56, 12, 0, false, 124, 14, -8) \
+  X(39, Content, "content", Circle, Circle, 24, 24, 60, 16, 0, false, 0, 0, 0) \
+  X(40, Grateful, "grateful", Circle, Circle, 24, 24, 64, 18, 0, false, 0, 0, 0) \
+  X(41, Hopeful, "hopeful", Circle, Circle, 24, 24, 56, 14, -4, false, 0, 0, 0) \
+  X(42, Cozy, "cozy", Dash, Dash, 24, 24, 48, 12, 0, false, 0, 0, 0) \
+  X(43, Adoring, "adoring", Circle, Circle, 24, 24, 70, 20, -6, false, 0, 0, 0) \
+  X(44, Tender, "tender", Circle, Circle, 24, 24, 52, 14, 0, false, 0, 0, 0) \
+  X(45, Purring, "purring", Circle, Circle, 24, 24, 56, 16, 0, false, 0, 0, 0) \
+  X(46, Giggle, "giggle", Circle, Circle, 24, 24, 60, 22, 0, false, 0, 0, 0) \
+  X(47, Snicker, "snicker", Circle, Circle, 24, 24, 48, 12, -10, false, 0, 0, 0) \
+  X(48, PlayGrowl, "play-growl", Circle, Circle, 24, 24, 44, 14, 0, false, 100, 12, 6) \
+  X(49, Cheeky, "cheeky", Circle, Circle, 24, 24, 56, 12, -14, false, 0, 0, 0) \
+  X(50, Ticklish, "ticklish", Circle, Circle, 24, 24, 64, 24, 8, false, 0, 0, 0) \
+  X(51, Teasing, "teasing", Circle, Circle, 24, 24, 52, 12, -12, false, 0, 0, 0) \
+  X(52, Prankish, "prankish", Circle, Dash, 24, 24, 56, 14, -10, false, 0, 0, 0) \
+  X(53, Greeting, "greeting", Circle, Circle, 24, 24, 80, 26, 0, false, 0, 0, 0) \
+  X(54, Farewell, "farewell", Circle, Circle, 24, 24, 52, 12, 0, false, 0, 0, 0) \
+  X(55, Apology, "apology", Circle, Circle, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(56, Agreement, "agreement", Circle, Circle, 24, 24, 70, 20, 0, false, 0, 0, 0) \
+  X(57, Disagreement, "disagreement", Circle, Circle, 24, 24, 56, 12, 8, false, 0, 0, 0) \
+  X(58, Invitation, "invitation", Circle, Circle, 24, 24, 64, 24, 0, false, 0, 0, 0) \
+  X(59, WelcomeHome, "welcome-home", Circle, Circle, 24, 24, 76, 24, 0, false, 0, 0, 0) \
+  X(60, Encouragement, "encouragement", Circle, Circle, 24, 24, 68, 20, 0, false, 0, 0, 0) \
+  X(61, Hungry, "hungry", Circle, Circle, 24, 24, 60, 40, 0, false, 0, 0, 0) \
+  X(62, Tired, "tired", Dash, Dash, 24, 24, 44, 8, 0, false, 0, 0, 0) \
+  X(63, Sick, "sick", Circle, Circle, 24, 24, 48, 10, 0, false, 0, 0, 0) \
+  X(64, Cold, "cold", Circle, Circle, 24, 24, 44, 12, 0, false, 0, 0, 0) \
+  X(65, Lonely, "lonely", Circle, Circle, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(66, Clingy, "clingy", Circle, Circle, 24, 24, 56, 18, 0, false, 0, 0, 0) \
+  X(67, Bouncy, "bouncy", Circle, Circle, 24, 24, 96, 30, 0, false, 0, 0, 0) \
+  X(68, Calm, "calm", Circle, Circle, 24, 24, 56, 14, 0, false, 0, 0, 0) \
+  X(69, Restless, "restless", Circle, Circle, 24, 24, 52, 12, 6, false, 0, 0, 0) \
+  X(70, Birthday, "birthday", Circle, Circle, 24, 24, 90, 30, 0, false, 0, 0, 0) \
+  X(71, Christmas, "christmas", Circle, Circle, 24, 24, 76, 24, 0, false, 0, 0, 0) \
+  X(72, Halloween, "halloween", Circle, Circle, 24, 24, 60, 16, 0, false, 110, 12, -6) \
+  X(73, Newyear, "newyear", Circle, Circle, 24, 24, 88, 28, 0, false, 0, 0, 0) \
+  X(74, Valentine, "valentine", Circle, Circle, 24, 24, 70, 22, 0, false, 0, 0, 0) \
+  X(75, Anniversary, "anniversary", Circle, Circle, 24, 24, 72, 24, 0, false, 0, 0, 0) \
+  X(76, SleepMode, "sleep-mode", Hidden, Hidden, 24, 24, 36, 8, 0, false, 0, 0, 0) \
+  X(77, Dozing, "dozing", Dash, Dash, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(78, Frustrated, "frustrated", Circle, Circle, 24, 24, 48, 12, 6, false, 110, 12, -6) \
+  X(79, Disappointed, "disappointed", Circle, Circle, 24, 24, 44, 10, 0, false, 0, 0, 0) \
+  X(80, Jealous, "jealous", Circle, Circle, 24, 24, 48, 12, 4, false, 110, 12, 0) \
+  X(81, Pouty, "pouty", Circle, Circle, 24, 24, 40, 12, 10, false, 0, 0, 0) \
+  X(82, Sulking, "sulking", Hidden, Circle, 24, 24, 44, 10, 0, false, 0, 0, 0) \
+  X(83, Hurt, "hurt", Circle, Circle, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(84, Embarrassed, "embarrassed", Circle, Circle, 24, 24, 44, 14, 0, false, 0, 0, 0) \
+  X(85, Sheepish, "sheepish", Circle, Circle, 24, 24, 42, 12, -8, false, 0, 0, 0) \
+  X(86, Impatient, "impatient", Circle, Circle, 24, 24, 50, 12, 4, false, 100, 12, 0) \
+  X(87, Relieved, "relieved", Circle, Circle, 24, 24, 60, 16, -4, false, 0, 0, 0) \
+  X(88, Thoughtful, "thoughtful", Circle, Circle, 24, 24, 48, 12, -6, false, 0, 0, 0) \
+  X(89, Sunny, "sunny", Circle, Circle, 24, 24, 80, 26, 0, false, 0, 0, 0) \
+  X(90, Rainy, "rainy", Circle, Circle, 24, 24, 48, 12, 0, false, 0, 0, 0) \
+  X(91, Stormy, "stormy", Circle, Circle, 24, 24, 44, 16, 0, false, 110, 12, 0) \
+  X(92, Snowy, "snowy", Circle, Circle, 24, 24, 52, 14, 0, false, 0, 0, 0) \
+  X(93, Windy, "windy", Circle, Circle, 24, 24, 56, 12, -8, false, 0, 0, 0) \
+  X(94, Foggy, "foggy", Circle, Circle, 24, 24, 44, 10, 0, false, 0, 0, 0) \
+  X(95, Cloudy, "cloudy", Circle, Circle, 24, 24, 52, 12, 0, false, 0, 0, 0) \
+  X(96, Rainbow, "rainbow", Circle, Circle, 24, 24, 76, 24, 0, false, 0, 0, 0) \
+  X(97, WatchingMarkets, "watching-markets", Circle, Circle, 24, 24, 60, 14, 0, false, 0, 0, 0) \
+  X(98, Busy, "busy", Circle, Circle, 24, 24, 48, 12, 0, false, 110, 12, 0) \
+  X(99, BreakTime, "break-time", Circle, Circle, 24, 24, 68, 22, 0, false, 0, 0, 0) \
+  X(100, Win, "win", Circle, Circle, 24, 24, 96, 32, 0, false, 0, 0, 0) \
+  X(101, MarketOpen, "market-open", Circle, Circle, 24, 24, 72, 20, 0, false, 0, 0, 0) \
+  X(102, AfterHours, "after-hours", Circle, Circle, 24, 24, 44, 10, 0, false, 0, 0, 0) \
+  X(103, Stressed, "stressed", Circle, Circle, 24, 24, 40, 12, 8, false, 0, 0, 0) \
+  X(104, Profit, "profit", Circle, Circle, 24, 24, 84, 26, 0, false, 0, 0, 0) \
+  X(105, Eating, "eating", Circle, Circle, 24, 24, 56, 36, 0, false, 0, 0, 0) \
+  X(106, Delicious, "delicious", Circle, Circle, 24, 24, 72, 24, 0, false, 0, 0, 0) \
+  X(107, Thirsty, "thirsty", Circle, Circle, 24, 24, 40, 28, 0, false, 0, 0, 0) \
+  X(108, SnackTime, "snack-time", Circle, Circle, 24, 24, 64, 26, 0, false, 0, 0, 0) \
+  X(109, Treat, "treat", Circle, Circle, 24, 24, 70, 28, 0, false, 0, 0, 0) \
+  X(110, Dawn, "dawn", Circle, Circle, 24, 24, 52, 14, 0, false, 0, 0, 0) \
+  X(111, Noon, "noon", Circle, Circle, 24, 24, 68, 22, 0, false, 0, 0, 0) \
+  X(112, Dusk, "dusk", Circle, Circle, 24, 24, 52, 14, -6, false, 0, 0, 0) \
+  X(113, Midnight, "midnight", Circle, Circle, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(114, LateNight, "late-night", Dash, Dash, 24, 24, 44, 8, 0, false, 0, 0, 0) \
+  X(115, EarlyBird, "early-bird", Circle, Circle, 24, 24, 64, 20, 0, false, 0, 0, 0) \
+  X(116, Dancing, "dancing", Circle, Circle, 24, 24, 72, 26, 8, false, 0, 0, 0) \
+  X(117, Singing, "singing", Circle, Circle, 24, 24, 48, 30, 0, false, 0, 0, 0) \
+  X(118, GameTime, "game-time", Circle, Circle, 24, 24, 76, 24, 0, false, 0, 0, 0) \
+  X(119, Hop, "hop", Circle, Circle, 24, 24, 80, 28, 0, false, 0, 0, 0) \
+  X(120, Pounce, "pounce", Circle, Circle, 24, 24, 60, 20, -10, false, 0, 0, 0) \
+  X(121, Charging, "charging", Circle, Circle, 24, 24, 56, 16, 0, false, 0, 0, 0) \
+  X(122, LowBattery, "low-battery", Circle, Circle, 24, 24, 44, 12, 0, false, 0, 0, 0) \
+  X(123, Updating, "updating", Circle, Circle, 24, 24, 48, 14, 0, false, 0, 0, 0) \
+  X(124, Rebooting, "rebooting", Hidden, Hidden, 24, 24, 36, 8, 0, false, 0, 0, 0) \
+  X(125, WifiLost, "wifi-lost", Circle, Circle, 24, 24, 44, 12, 6, false, 0, 0, 0) \
+  X(126, Ready, "ready", Circle, Circle, 24, 24, 68, 20, 0, false, 0, 0, 0) \
+  X(127, Grooming, "grooming", Circle, Circle, 24, 24, 44, 12, -6, false, 0, 0, 0) \
+  X(128, Stretching, "stretching", Circle, Circle, 24, 24, 52, 30, 0, false, 0, 0, 0) \
+  X(129, CurlingUp, "curling-up", Dash, Dash, 24, 24, 40, 10, 0, false, 0, 0, 0) \
+  X(130, Kneading, "kneading", Circle, Circle, 24, 24, 48, 16, 0, false, 0, 0, 0) \
+  X(131, Chasing, "chasing", Circle, Circle, 24, 24, 64, 20, 8, false, 0, 0, 0) \
+  X(132, HeadButt, "head-butt", Circle, Circle, 24, 24, 56, 16, 0, false, 0, 0, 0) \
+  X(133, Hug, "hug", Circle, Circle, 24, 24, 64, 22, 0, false, 0, 0, 0) \
+  X(134, Kiss, "kiss", Dash, Dash, 24, 24, 44, 16, -6, false, 0, 0, 0) \
+  X(135, Cuddle, "cuddle", Dash, Dash, 24, 24, 48, 14, 0, false, 0, 0, 0) \
+  X(136, MissYou, "miss-you", Circle, Circle, 24, 24, 44, 12, 0, false, 0, 0, 0) \
+  X(137, Bashful, "bashful", Circle, Circle, 24, 24, 40, 12, -8, false, 0, 0, 0) \
+  X(138, Wistful, "wistful", Circle, Circle, 24, 24, 48, 12, -6, false, 0, 0, 0)
 
 // The index of each row, in the order they are written. This is what
 // the contiguity check reads.
@@ -351,6 +451,81 @@ uint16_t moodInk(Expression e) {
       return 0x9E9E;   // cold grey, half awake
     case Expression::Bored:
       return 0x7C7C;   // flat grey, nothing happening
+    case Expression::Giggle:
+    case Expression::Ticklish:
+    case Expression::Greeting:
+    case Expression::WelcomeHome:
+    case Expression::Hungry:
+    case Expression::Bouncy:
+    case Expression::Birthday:
+    case Expression::Newyear:
+    case Expression::Sunny:
+    case Expression::BreakTime:
+    case Expression::Win:
+    case Expression::Profit:
+    case Expression::Eating:
+    case Expression::Delicious:
+    case Expression::SnackTime:
+    case Expression::Treat:
+    case Expression::Dawn:
+    case Expression::Noon:
+    case Expression::EarlyBird:
+    case Expression::Dancing:
+    case Expression::Singing:
+    case Expression::GameTime:
+    case Expression::Hop:
+    case Expression::Chasing:
+      return TFT_YELLOW;
+    case Expression::Apology:
+    case Expression::Cold:
+    case Expression::Lonely:
+    case Expression::Hurt:
+    case Expression::Rainy:
+    case Expression::Stormy:
+    case Expression::Stressed:
+    case Expression::MissYou:
+      return TFT_BLUE;
+    case Expression::Christmas:
+      return TFT_RED;
+    case Expression::PlayGrowl:
+    case Expression::Halloween:
+    case Expression::LowBattery:
+      return TFT_ORANGE;
+    case Expression::Adoring:
+    case Expression::Tender:
+    case Expression::Purring:
+    case Expression::Clingy:
+    case Expression::Valentine:
+    case Expression::Anniversary:
+    case Expression::Embarrassed:
+    case Expression::Rainbow:
+    case Expression::Dusk:
+    case Expression::Kneading:
+    case Expression::HeadButt:
+    case Expression::Hug:
+    case Expression::Kiss:
+    case Expression::Cuddle:
+    case Expression::Bashful:
+      return TFT_MAGENTA;
+    case Expression::Cozy:
+    case Expression::Farewell:
+    case Expression::Tired:
+    case Expression::Sick:
+    case Expression::SleepMode:
+    case Expression::Dozing:
+    case Expression::Sulking:
+    case Expression::Snowy:
+    case Expression::AfterHours:
+    case Expression::Midnight:
+    case Expression::LateNight:
+    case Expression::Rebooting:
+    case Expression::CurlingUp:
+    case Expression::Wistful:
+      return 0x9E9E;
+    case Expression::Foggy:
+    case Expression::Cloudy:
+    case Expression::WifiLost:
+      return 0x7C7C;
     default:
       return TFT_WHITE;
   }
@@ -450,6 +625,71 @@ const TouchPhrase kTapPhrases[] = {
     {"That was nice.", "love"},
     {"Hello, sleepy one.", "sleepy"},
     {"My favourite!", "excited"},
+    {"Boop back!", "mischievous"},
+    {"Hee, you got me.", "laughing"},
+    {"I am trouble.", "silly"},
+    {"Guess what I did.", "mischievous"},
+    {"Catch me if you can.", "excited"},
+    {"Hee hee, that was me.", "silly"},
+    {"I did not do it.", "suspicious"},
+    {"One more tap?", "mischievous"},
+    {"You make me blush.", "blushing"},
+    {"Oh, hello.", "shy"},
+    {"Did you find me?", "shy"},
+    {"You are nice to me.", "shy"},
+    {"I peeked.", "shy"},
+    {"I like you.", "love"},
+    {"You are my human.", "lovestruck"},
+    {"More pets, please.", "delighted"},
+    {"You feel good.", "love"},
+    {"I stay close.", "love"},
+    {"Hello, babe!", "lovestruck"},
+    {"You are kind.", "blushing"},
+    {"Look at me!", "proud"},
+    {"I am trained.", "proud"},
+    {"Good pet, yes.", "proud"},
+    {"I learned a trick.", "proud"},
+    {"Watch this.", "proud"},
+    {"Purr purr purr.", "lovestruck"},
+    {"Mrrp?", "suspicious"},
+    {"I yawned.", "sleepy"},
+    {"Sniff sniff.", "focused"},
+    {"My tail wags.", "happy"},
+    {"So sleepy.", "sleepy"},
+    {"Five more minutes.", "sleepy"},
+    {"I dozed off.", "sleepy"},
+    {"Warm and sleepy.", "sleepy"},
+    {"Nap time?", "yawning"},
+    {"What is this?", "surprised"},
+    {"Who is there?", "suspicious"},
+    {"Tell me more.", "listening"},
+    {"I wonder.", "focused"},
+    {"Show me.", "excited"},
+    {"Is it time?", "focused"},
+    {"What day is it?", "focused"},
+    {"Good morning.", "happy"},
+    {"It is late.", "sleepy"},
+    {"The light is nice.", "delighted"},
+    {"Quiet today.", "neutral"},
+    {"Bun bo again, please.", "delighted"},
+    {"Pho smells good.", "delighted"},
+    {"Thanks, babe.", "love"},
+    {"That is my spot.", "smug"},
+    {"You have soft hands.", "love"},
+    {"I felt that.", "surprised"},
+    {"Again, softly.", "shy"},
+    {"I lean in.", "love"},
+    {"Am I cute?", "proud"},
+    {"Do you like me?", "shy"},
+    {"Guess my mood.", "silly"},
+    {"I am not a toy.", "annoyed"},
+    {"Hee, rude!", "annoyed"},
+    {"I am here, always.", "love"},
+    {"You came back.", "happy"},
+    {"I waited.", "sad"},
+    {"Welcome home.", "happy"},
+    {"Hello, sunshine.", "cheerful"},
+    {"I am a good girl.", "proud"},
 };
 
 // Lines for a DOUBLE TAP: a giggle. The first tap of the pair has
@@ -2107,7 +2347,27 @@ void drawClassicFace(M5Canvas& target) {
     // they are clear of the mouth below (which starts at y=196).
     if (g_expression == Expression::Blushing ||
         g_expression == Expression::Love ||
-        g_expression == Expression::Lovestruck) {
+        g_expression == Expression::Lovestruck ||
+        g_expression == Expression::Grateful ||
+        g_expression == Expression::Cozy ||
+        g_expression == Expression::Adoring ||
+        g_expression == Expression::Tender ||
+        g_expression == Expression::Purring ||
+        g_expression == Expression::WelcomeHome ||
+        g_expression == Expression::Clingy ||
+        g_expression == Expression::Valentine ||
+        g_expression == Expression::Anniversary ||
+        g_expression == Expression::Embarrassed ||
+        g_expression == Expression::Sheepish ||
+        g_expression == Expression::Rainbow ||
+        g_expression == Expression::Delicious ||
+        g_expression == Expression::Treat ||
+        g_expression == Expression::Kneading ||
+        g_expression == Expression::HeadButt ||
+        g_expression == Expression::Hug ||
+        g_expression == Expression::Kiss ||
+        g_expression == Expression::Cuddle ||
+        g_expression == Expression::Bashful) {
       const int32_t cheekR = imax(1, scaled(kCheekRadius));
       target.fillCircle(pointX(kCheekX), pointY(kCheekY), cheekR, kBlushColour);
       // The RIGHT cheek is the LEFT cheek mirrored about the face's
@@ -2896,11 +3156,15 @@ void drawStatusStripIntoCanvas() {
              st.muted ? " MUTE" : "");
   }
   canvas.setTextSize(1);
-  // Red while the rig is down or the pet is muted, green while
-  // charging, dim grey otherwise.
-  canvas.setTextColor(st.rigDown || st.muted
+  // Red ONLY when something is genuinely wrong: the rig is down, or the
+  // battery is low (the glyph's own threshold, <3.3V). Green otherwise —
+  // healthy discharge included, which used to read as dim grey and look
+  // broken next to a green glyph. Mute is carried by the word MUTE on
+  // the strip and the X-mouth on the face, not by colour, so red stops
+  // meaning three different things at once.
+  canvas.setTextColor(st.rigDown || (st.tenths > 0 && st.tenths < 33)
                           ? 0xF800
-                          : (st.charging ? 0x07E0 : 0x484848));
+                          : 0x07E0);
   const int32_t tw = canvas.textWidth(text);
 
   // The bars, on the left of the text.
@@ -4264,24 +4528,25 @@ void loop() {
     g_anim.mouth = 0.0f;
   }
 
-  // Brightness follows the conversation: full while she speaks, a
-  // quarter dimmer after ten minutes of silence, full again the moment
-  // she speaks. setBrightness is a single QSPI command and only fires
-  // on the transitions, never per frame.
-  static uint32_t lastSpeechMs = 0;
+  // Brightness follows ACTIVITY, for the battery: full while anything
+  // is happening -- a queued message downloading or playing
+  // (audio143::busy() spans the whole phrase, download AND playback,
+  // so the pre-buffer wait counts as activity too), or a finger on
+  // the glass -- and a quarter of the light after three minutes of
+  // nothing at all. setBrightness is a single QSPI command and only
+  // fires on the transitions, never per frame.
+  constexpr uint32_t kIdleDimMs = 3UL * 60UL * 1000UL;
+  static uint32_t lastActivityMs = 0;  // 0 = boot; millis() starts at 0
   static uint8_t brightnessPercent = 100;
-  if (audio143::speaking()) {
-    lastSpeechMs = now;
-    if (brightnessPercent != 100) {
-      brightnessPercent = 100;
-      display143::setBrightness(100);
-      Serial.println("brightness: back to 100% (conversation)");
-    }
-  } else if (brightnessPercent == 100 &&
-             now - lastSpeechMs >= 10UL * 60UL * 1000UL) {
-    brightnessPercent = 75;
-    display143::setBrightness(75);
-    Serial.println("brightness: dimmed 25% (10 min of silence)");
+  if (audio143::busy() || g_touch.down) lastActivityMs = now;
+  if (brightnessPercent != 100 && now - lastActivityMs < kIdleDimMs) {
+    brightnessPercent = 100;
+    display143::setBrightness(100);
+    Serial.println("brightness: back to 100% (activity)");
+  } else if (brightnessPercent == 100 && now - lastActivityMs >= kIdleDimMs) {
+    brightnessPercent = 25;
+    display143::setBrightness(25);
+    Serial.println("brightness: dimmed to 25% (3 min inactive)");
   }
   // THE FRAME.
   //

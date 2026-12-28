@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna — Expression Map</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --panel:#12121a; --card:#16161f; --line:#23232f;
+    --ink:#e8e8f0; --dim:#9a9ab0; --accent:#ff4fd8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  header{padding:28px 24px 18px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#141420,#0a0a0f)}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  h1 .dot{color:var(--accent)}
+  .sub{color:var(--dim);max-width:820px}
+  .note{margin:16px 24px 0;padding:14px 16px;border:1px solid var(--line);
+        border-left:3px solid var(--accent);border-radius:8px;background:var(--panel);
+        color:var(--dim);max-width:860px}
+  .note b{color:var(--ink)}
+  .legend{margin:16px 24px 0;padding:14px 16px;border:1px solid var(--line);
+          border-radius:8px;background:var(--panel);color:var(--dim)}
+  .legend b{color:var(--ink)}
+  .controls{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;
+            padding:14px 24px;background:rgba(10,10,15,.92);backdrop-filter:blur(6px);
+            border-bottom:1px solid var(--line)}
+  .controls input{flex:1;min-width:180px;padding:8px 12px;border-radius:8px;
+            border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+        background:var(--card);color:var(--dim);cursor:pointer;white-space:nowrap}
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#12001a;font-weight:600}
+  .section{padding:8px 24px 0}
+  .section h2{margin:22px 0 4px;font-size:16px;color:var(--ink)}
+  .section .count{color:var(--dim);font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+        gap:14px;padding:14px 24px 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .card:hover{border-color:#3a3a4a}
+  .face{background:#000;border-radius:50%;line-height:0}
+  .name{font-weight:600;font-size:15px}
+  .badge{font-size:10px;letter-spacing:.6px;padding:2px 8px;border-radius:999px;
+         border:1px solid var(--line);color:var(--dim)}
+  .badge.current{color:#7CFFB2;border-color:#2c5}
+  .badge.proposed{color:#FFD166;border-color:#a83}
+  .cat{font-size:11px;color:var(--dim)}
+  .spec{font-size:11px;color:var(--dim);text-align:center;min-height:30px}
+  .trig{font-size:12px;color:#c9c9dc;text-align:center;font-style:italic}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;
+          vertical-align:-1px;margin-right:4px;border:1px solid #0003}
+  footer{padding:20px 24px 40px;color:var(--dim);border-top:1px solid var(--line)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Anna <span class="dot">&middot;</span> Expression Map</h1>
+  <div class="sub">Every face Anna can make, rendered with her real geometry &mdash;
+    eyes at (173,160) &amp; (293,160) r24, mouth centred (233,288), brow bar over the
+    eyes, blush at (133,165) &amp; (333,165). <b>41 current</b> expressions are mapped
+    faithfully from the firmware mood table; <b>100 proposed</b> are designed on the same
+    primitives so each could become a real <code>MOOD_ROWS</code> entry.</div>
+</header>
+
+<div class="note">
+  <b>About EMO's "1000+".</b> LivingAI's count is marketing: it tallies faces
+  <i>plus</i> body movements <i>plus</i> procedural/state animations (dance, explore,
+  sneeze, birthday, holiday faces, games). There is no published list of 1000 discrete
+  expressions to copy &mdash; the documented core is the basic emotions plus mood states,
+  carried by OLED eyes and movement. So this map builds Anna's own comprehensive set
+  instead: her 41 real faces, plus 100 proposals that fit her existing eye/mouth/brow/
+  blush system.
+</div>
+
+<div class="legend">
+  <b>How to read a face.</b>
+  <span class="swatch" style="background:#FFFFFF"></span>white (her default)
+  &nbsp;<span class="swatch" style="background:#FFDF3E"></span>yellow (happy/excited)
+  &nbsp;<span class="swatch" style="background:#3E6BFF"></span>blue (sad/scared)
+  &nbsp;<span class="swatch" style="background:#FF4444"></span>red (angry)
+  &nbsp;<span class="swatch" style="background:#FF9F1A"></span>orange (grumpy)
+  &nbsp;<span class="swatch" style="background:#FF4FD8"></span>magenta (love)
+  &nbsp;<span class="swatch" style="background:#9E9E9E"></span>cold grey (sleepy)
+  &nbsp;<span class="swatch" style="background:#7C7C7C"></span>flat grey (bored)
+  &nbsp;&middot;&nbsp; pink dots = blush. Eyes: &#9679; circle, &#9516; dash (wink),
+  arch = delighted, slant = troubled, none = hidden. Mouth width/height shown pre-scale
+  (firmware draws &times;1.5 wide, &times;2 tall). Colours are indicative of her AMOLED palette.
+</div>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search name, category or trigger...">
+  <span class="chip on" data-filter="all">All</span>
+  <span class="chip" data-filter="current">Current (41)</span>
+  <span class="chip" data-filter="proposed">Proposed (100)</span>
+  <span id="chips"></span>
+</div>
+
+<div id="root"></div>
+
+<footer>
+  Proposed expressions reuse Anna's existing primitives (Circle/Dash/Hidden eyes,
+  delighted/troubled arches, mouth width-height-tilt-hollow, brow bar, blush, mood
+  colours) &mdash; so each is implementable as one <code>MOOD_ROWS</code> row with no new
+  drawing code. Review, tick the ones you want, and they can go into the firmware.
+</footer>
+
+<script>
+const COLORS={white:'#FFFFFF',yellow:'#FFDF3E',blue:'#3E6BFF',red:'#FF4444',
+  orange:'#FF9F1A',magenta:'#FF4FD8',cgray:'#9E9E9E',fgray:'#7C7C7C'};
+const BLUSH='#FFB6C1';
+const EYE_X=[173,293],EYE_Y=160,MC=[233,288];
+
+// E(name,cat,eA,eB,rA,rB,mw,mh,tilt,hollow,bw,bh,bt,ink,blush,trig,status)
+function E(n,c,a,b,rA,rB,mw,mh,t,h,bw,bh,bt,ink,bl,trig,st){
+  return{name:n,cat:c,eA:a,eB:b,rA:rA,rB:rB,mw:mw,mh:mh,tilt:t,hollow:h,
+         bw:bw,bh:bh,bt:bt,ink:ink,blush:bl,trig:trig,status:st};
+}
+const C='circle',D='dash',H='hidden',DL='delighted',TR='troubled';
+
+const EX=[
+// ---------- CURRENT 41 (from firmware MOOD_ROWS) ----------
+E('Neutral','Core',C,C,24,24,52,12,0,0,0,0,0,'white',0,'resting face; the default','current'),
+E('Happy','Positive',C,C,24,24,92,28,0,0,0,0,0,'yellow',0,'a clear, open smile','current'),
+E('Sad','Sad',C,C,24,24,44,10,0,0,0,0,0,'blue',0,'quiet, downcast','current'),
+E('Shy','Affectionate',C,C,24,24,40,10,0,0,0,0,0,'white',0,'small, timid smile','current'),
+E('Suspicious','Uncertain',C,C,24,24,86,12,0,0,120,14,0,'white',0,'narrowed look, heavy brow','current'),
+E('Skeptical','Uncertain',C,C,24,24,40,12,0,0,0,0,0,'white',0,' unconvinced','current'),
+E('Smug','Personality',C,C,24,24,64,14,10,0,0,0,0,'white',0,'self-satisfied tilt','current'),
+E('Listening','Focused',C,C,24,24,18,18,0,0,0,0,0,'white',0,'small round "o", attentive','current'),
+E('Lovestruck','Affectionate',C,C,24,24,92,34,0,0,0,0,0,'magenta',1,'big love-struck smile + blush','current'),
+E('Love','Affectionate',C,C,24,24,70,14,-10,0,0,0,0,'magenta',1,'soft love, head tilted + blush','current'),
+E('Panic','Sad',C,C,24,24,52,72,0,1,0,0,0,'white',0,'wide hollow gasp','current'),
+E('Panicked','Sad',C,C,24,24,30,58,16,0,0,0,0,'blue',0,'flustered, tilted worry','current'),
+E('Shocked','Surprised',C,C,24,24,26,62,0,0,0,0,0,'white',0,'stunned open mouth','current'),
+E('Surprised','Surprised',C,C,24,24,26,66,0,0,0,0,0,'white',0,'startled','current'),
+E('Scared','Sad',C,C,24,24,70,18,0,0,0,0,0,'blue',0,'frightened','current'),
+E('Sleepy','Sleepy',C,C,24,24,44,8,0,0,0,0,0,'cgray',0,'heavy-lidded, cold grey','current'),
+E('Confused','Uncertain',C,C,24,24,58,12,-8,0,0,0,0,'white',0,'puzzled tilt','current'),
+E('Worried','Sad',C,C,24,24,58,12,12,0,0,0,0,'blue',0,'anxious, blue','current'),
+E('Nervous','Sad',C,C,24,24,46,8,0,0,0,0,0,'white',0,'uneasy','current'),
+E('Dizzy','Uncertain',C,C,24,24,72,14,-35,0,0,0,0,'white',0,'woozy steep tilt','current'),
+E('Yawning','Sleepy',C,H,24,24,32,70,0,0,0,0,0,'white',0,'one eye closed, big stretch','current'),
+E('Grumpy','Angry',C,C,24,24,26,20,0,0,0,0,0,'orange',0,'irritable, orange','current'),
+E('Speechless','Focused',C,C,24,24,34,10,0,0,0,0,0,'white',0,'at a loss for words','current'),
+E('Proud','Personality',C,C,24,24,92,16,0,0,0,0,0,'white',0,'chest-out smile','current'),
+E('Focused','Focused',C,C,24,24,96,18,0,0,0,0,0,'white',0,'concentrated','current'),
+E('Excited','Positive',C,C,24,24,104,32,0,0,0,0,0,'yellow',0,'bright, energetic','current'),
+E('Starstruck','Positive',C,C,24,24,88,30,0,0,0,0,0,'yellow',0,'awed, starry','current'),
+E('Mischievous','Personality',C,C,24,24,60,12,-12,0,0,0,0,'white',0,'scheming smirk','current'),
+E('Daydreaming','Sleepy',C,C,24,24,56,8,-6,0,0,0,0,'cgray',0,'drifting off, grey','current'),
+E('Blushing','Affectionate',C,C,24,24,26,26,0,0,0,0,0,'magenta',1,'flustered, pink cheeks','current'),
+E('Laughing','Positive',C,C,24,24,84,30,0,0,0,0,0,'yellow',0,'delighted laugh','current'),
+E('Crying','Sad',C,C,24,24,56,14,0,0,124,14,0,'blue',0,'teary, blue','current'),
+E('Annoyed','Angry',C,C,24,24,48,12,0,0,120,14,0,'orange',0,'irritated, orange brow','current'),
+E('Angry','Angry',C,C,24,24,52,12,0,0,120,14,0,'red',0,'red, brow down','current'),
+E('Bored','Personality',C,C,24,24,52,10,0,0,116,14,0,'fgray',0,'flat grey, nothing happening','current'),
+E('Silly','Personality',C,C,24,24,66,14,14,0,0,0,0,'white',0,'goofy grin','current'),
+E('Cheerful','Positive',C,C,24,24,68,24,0,0,0,0,0,'yellow',0,'light, upbeat','current'),
+E('Winking','Personality',C,D,24,24,30,20,0,0,0,0,0,'white',0,'one-eye wink','current'),
+E('Determined','Focused',C,C,24,24,56,12,0,0,124,14,-8,'white',0,'set jaw, angled brow','current'),
+E('Delighted','Positive',DL,DL,24,24,76,24,0,0,0,0,0,'yellow',0,'happy arch eyes ^^','current'),
+E('Troubled','Sad',TR,TR,24,24,48,12,8,0,0,0,0,'white',0,'worried slant eyes','current'),
+
+// ---------- PROPOSED 50 ----------
+// Warm & affectionate
+E('Content','Warm',C,C,24,24,60,16,0,0,0,0,0,'white',0,'a quiet, settled happiness','proposed'),
+E('Grateful','Warm',C,C,24,24,64,18,0,0,0,0,0,'white',1,'thank-you warmth + blush','proposed'),
+E('Hopeful','Warm',C,C,24,24,56,14,-4,0,0,0,0,'white',0,'looking up, optimistic','proposed'),
+E('Cozy','Warm',D,D,24,24,48,12,0,0,0,0,0,'cgray',1,'wrapped up, half-eyed, snug','proposed'),
+E('Adoring','Warm',C,C,24,24,70,20,-6,0,0,0,0,'magenta',1,'head-tilt love + blush','proposed'),
+E('Tender','Warm',C,C,24,24,52,14,0,0,0,0,0,'magenta',1,'soft, gentle love','proposed'),
+E('Purring','Warm',C,C,24,24,56,16,0,0,0,0,0,'magenta',1,'contented purr + blush','proposed'),
+// Playful & mischievous
+E('Giggle','Playful',C,C,24,24,60,22,0,0,0,0,0,'yellow',0,'a small bright laugh','proposed'),
+E('Snicker','Playful',C,C,24,24,48,12,-10,0,0,0,0,'white',0,'holding in a laugh','proposed'),
+E('Play-growl','Playful',C,C,24,24,44,14,0,0,100,12,6,'orange',0,'mock growl, playful','proposed'),
+E('Cheeky','Playful',C,C,24,24,56,12,-14,0,0,0,0,'white',0,'smart-aleck smirk','proposed'),
+E('Ticklish','Playful',C,C,24,24,64,24,8,0,0,0,0,'yellow',0,'laughing, squirming','proposed'),
+E('Teasing','Playful',C,C,24,24,52,12,-12,0,0,0,0,'white',0,'playful provocation','proposed'),
+E('Prankish','Playful',C,D,24,24,56,14,-10,0,0,0,0,'white',0,'up to something, sly wink','proposed'),
+// Social responses
+E('Greeting','Social',C,C,24,24,80,26,0,0,0,0,0,'yellow',0,'a bright hello','proposed'),
+E('Farewell','Social',C,C,24,24,52,12,0,0,0,0,0,'cgray',0,'a soft goodbye','proposed'),
+E('Apology','Social',TR,TR,24,24,40,10,0,0,0,0,0,'blue',0,'sorry, worried eyes','proposed'),
+E('Agreement','Social',C,C,24,24,70,20,0,0,0,0,0,'white',0,'yes! a nod','proposed'),
+E('Disagreement','Social',C,C,24,24,56,12,8,0,0,0,0,'white',0,'no, a frown','proposed'),
+E('Invitation','Social',C,C,24,24,64,24,0,0,0,0,0,'white',0,'welcoming, open','proposed'),
+E('Welcome-home','Social',C,C,24,24,76,24,0,0,0,0,0,'yellow',1,'you are back! + blush','proposed'),
+E('Encouragement','Social',C,C,24,24,68,20,0,0,0,0,0,'white',0,'you can do it','proposed'),
+// States & needs
+E('Hungry','States',C,C,24,24,60,40,0,0,0,0,0,'yellow',0,'open mouth, ready to eat','proposed'),
+E('Tired','States',D,D,24,24,44,8,0,0,0,0,0,'cgray',0,'droopy, exhausted','proposed'),
+E('Sick','States',TR,TR,24,24,48,10,0,0,0,0,0,'cgray',0,'pale, unwell','proposed'),
+E('Cold','States',C,C,24,24,44,12,0,0,0,0,0,'blue',0,'shivering, cold','proposed'),
+E('Lonely','States',C,C,24,24,40,10,0,0,0,0,0,'blue',0,'waiting, sad','proposed'),
+E('Clingy','States',C,C,24,24,56,18,0,0,0,0,0,'magenta',1,'will not let go + blush','proposed'),
+E('Bouncy','States',C,C,24,24,96,30,0,0,0,0,0,'yellow',0,'full of energy','proposed'),
+E('Calm','States',C,C,24,24,56,14,0,0,0,0,0,'white',0,'settled, relaxed','proposed'),
+E('Restless','States',C,C,24,24,52,12,6,0,0,0,0,'white',0,'cannot settle','proposed'),
+// Holiday & special
+E('Birthday','Holiday',C,C,24,24,90,30,0,0,0,0,0,'yellow',0,'party! cake energy','proposed'),
+E('Christmas','Holiday',C,C,24,24,76,24,0,0,0,0,0,'red',0,'festive','proposed'),
+E('Halloween','Holiday',C,C,24,24,60,16,0,0,110,12,-6,'orange',0,'a spooky face','proposed'),
+E('Newyear','Holiday',C,C,24,24,88,28,0,0,0,0,0,'yellow',0,'celebrating','proposed'),
+E('Valentine','Holiday',C,C,24,24,70,22,0,0,0,0,0,'magenta',1,'love day + blush','proposed'),
+E('Anniversary','Holiday',C,C,24,24,72,24,0,0,0,0,0,'magenta',1,'a special day + blush','proposed'),
+E('Sleep-mode','Holiday',H,H,24,24,36,8,0,0,0,0,0,'cgray',0,'asleep, both eyes closed','proposed'),
+E('Dozing','Holiday',D,D,24,24,40,10,0,0,0,0,0,'cgray',0,'dozing off','proposed'),
+// Negative nuance
+E('Frustrated','Negative',C,C,24,24,48,12,6,0,110,12,-6,'white',0,'annoyed trying','proposed'),
+E('Disappointed','Negative',C,C,24,24,44,10,0,0,0,0,0,'white',0,'deflated, let down','proposed'),
+E('Jealous','Negative',C,C,24,24,48,12,4,0,110,12,0,'white',0,'suspicious frown','proposed'),
+E('Pouty','Negative',C,C,24,24,40,12,10,0,0,0,0,'white',0,'a small sulk','proposed'),
+E('Sulking','Negative',H,C,24,24,44,10,0,0,0,0,0,'cgray',0,'turned away','proposed'),
+E('Hurt','Negative',TR,TR,24,24,40,10,0,0,0,0,0,'blue',0,'ouch, sad','proposed'),
+E('Embarrassed','Negative',C,C,24,24,44,14,0,0,0,0,0,'magenta',1,'flustered blush','proposed'),
+E('Sheepish','Negative',C,C,24,24,42,12,-8,0,0,0,0,'white',1,'shy grin + blush','proposed'),
+E('Impatient','Negative',C,C,24,24,50,12,4,0,100,12,0,'white',0,'tapping foot','proposed'),
+E('Relieved','Negative',C,C,24,24,60,16,-4,0,0,0,0,'white',0,'phew, that is over','proposed'),
+E('Thoughtful','Negative',C,C,24,24,48,12,-6,0,0,0,0,'white',0,'pondering','proposed'),
+
+// ---------- PROPOSED BATCH 2 (50 more) ----------
+// Weather & nature
+E('Sunny','Weather',C,C,24,24,80,26,0,0,0,0,0,'yellow',0,'bright and warm','proposed'),
+E('Rainy','Weather',C,C,24,24,48,12,0,0,0,0,0,'blue',0,'soft rain, calm','proposed'),
+E('Stormy','Weather',C,C,24,24,44,16,0,0,110,12,0,'blue',0,'rumbling, uneasy','proposed'),
+E('Snowy','Weather',C,C,24,24,52,14,0,0,0,0,0,'cgray',0,'quiet, cold, peaceful','proposed'),
+E('Windy','Weather',C,C,24,24,56,12,-8,0,0,0,0,'white',0,'blown sideways','proposed'),
+E('Foggy','Weather',C,C,24,24,44,10,0,0,0,0,0,'fgray',0,'hazy, cannot see far','proposed'),
+E('Cloudy','Weather',C,C,24,24,52,12,0,0,0,0,0,'fgray',0,'overcast, meh','proposed'),
+E('Rainbow','Weather',C,C,24,24,76,24,0,0,0,0,0,'magenta',1,'after the storm, delighted','proposed'),
+// Trading & work (Johnny's world)
+E('Watching-markets','Trading',C,C,24,24,60,14,0,0,0,0,0,'white',0,'eyes on the tickers','proposed'),
+E('Busy','Trading',C,C,24,24,48,12,0,0,110,12,0,'white',0,'heads-down, working','proposed'),
+E('Break-time','Trading',C,C,24,24,68,22,0,0,0,0,0,'yellow',0,'time to rest','proposed'),
+E('Win','Trading',C,C,24,24,96,32,0,0,0,0,0,'yellow',0,'celebrate a win!','proposed'),
+E('Market-open','Trading',C,C,24,24,72,20,0,0,0,0,0,'white',0,'the bell rang','proposed'),
+E('After-hours','Trading',C,C,24,24,44,10,0,0,0,0,0,'cgray',0,'quiet, after close','proposed'),
+E('Stressed','Trading',C,C,24,24,40,12,8,0,0,0,0,'blue',0,'tense, worried','proposed'),
+E('Profit','Trading',C,C,24,24,84,26,0,0,0,0,0,'yellow',0,'green across the board','proposed'),
+// Food & treats
+E('Eating','Food',C,C,24,24,56,36,0,0,0,0,0,'yellow',0,'nom nom','proposed'),
+E('Delicious','Food',C,C,24,24,72,24,0,0,0,0,0,'yellow',1,'tasty!','proposed'),
+E('Thirsty','Food',C,C,24,24,40,28,0,0,0,0,0,'white',0,'need a drink','proposed'),
+E('Snack-time','Food',C,C,24,24,64,26,0,0,0,0,0,'yellow',0,'treat o\'clock','proposed'),
+E('Treat','Food',C,C,24,24,70,28,0,0,0,0,0,'yellow',1,'a treat for me?','proposed'),
+// Time of day
+E('Dawn','Time',C,C,24,24,52,14,0,0,0,0,0,'yellow',0,'first light','proposed'),
+E('Noon','Time',C,C,24,24,68,22,0,0,0,0,0,'yellow',0,'bright midday','proposed'),
+E('Dusk','Time',C,C,24,24,52,14,-6,0,0,0,0,'magenta',0,'golden hour','proposed'),
+E('Midnight','Time',C,C,24,24,40,10,0,0,0,0,0,'cgray',0,'late, quiet','proposed'),
+E('Late-night','Time',D,D,24,24,44,8,0,0,0,0,0,'cgray',0,'still awake?','proposed'),
+E('Early-bird','Time',C,C,24,24,64,20,0,0,0,0,0,'yellow',0,'up early','proposed'),
+// Music & play
+E('Dancing','Music',C,C,24,24,72,26,8,0,0,0,0,'yellow',0,'vibing','proposed'),
+E('Singing','Music',C,C,24,24,48,30,0,0,0,0,0,'yellow',0,'la la la','proposed'),
+E('Game-time','Music',C,C,24,24,76,24,0,0,0,0,0,'yellow',0,'let\'s play','proposed'),
+E('Hop','Music',C,C,24,24,80,28,0,0,0,0,0,'yellow',0,'bouncy energy','proposed'),
+E('Pounce','Music',C,C,24,24,60,20,-10,0,0,0,0,'white',0,'gotcha!','proposed'),
+// Tech & meta
+E('Charging','Tech',C,C,24,24,56,16,0,0,0,0,0,'white',0,'topping up','proposed'),
+E('Low-battery','Tech',C,C,24,24,44,12,0,0,0,0,0,'orange',0,'battery low, plug me in','proposed'),
+E('Updating','Tech',C,C,24,24,48,14,0,0,0,0,0,'white',0,'installing, be right back','proposed'),
+E('Rebooting','Tech',H,H,24,24,36,8,0,0,0,0,0,'cgray',0,'restarting...','proposed'),
+E('Wifi-lost','Tech',C,C,24,24,44,12,6,0,0,0,0,'fgray',0,'lost the signal','proposed'),
+E('Ready','Tech',C,C,24,24,68,20,0,0,0,0,0,'white',0,'all set','proposed'),
+// Pet behaviors
+E('Grooming','Pet',C,C,24,24,44,12,-6,0,0,0,0,'white',0,'cleaning up','proposed'),
+E('Stretching','Pet',C,C,24,24,52,30,0,0,0,0,0,'white',0,'big stretch','proposed'),
+E('Curling-up','Pet',D,D,24,24,40,10,0,0,0,0,0,'cgray',0,'curled into a ball','proposed'),
+E('Kneading','Pet',C,C,24,24,48,16,0,0,0,0,0,'magenta',1,'making biscuits','proposed'),
+E('Chasing','Pet',C,C,24,24,64,20,8,0,0,0,0,'yellow',0,'on the move','proposed'),
+E('Head-butt','Pet',C,C,24,24,56,16,0,0,0,0,0,'magenta',1,'affectionate head-butt','proposed'),
+// Affection, deeper
+E('Hug','Affection-deep',C,C,24,24,64,22,0,0,0,0,0,'magenta',1,'come here, hug','proposed'),
+E('Kiss','Affection-deep',D,D,24,24,44,16,-6,0,0,0,0,'magenta',1,'mwah','proposed'),
+E('Cuddle','Affection-deep',D,D,24,24,48,14,0,0,0,0,0,'magenta',1,'snuggle up','proposed'),
+E('Miss-you','Affection-deep',C,C,24,24,44,12,0,0,0,0,0,'blue',0,'I missed you','proposed'),
+E('Bashful','Affection-deep',C,C,24,24,40,12,-8,0,0,0,0,'magenta',1,'shy bashful','proposed'),
+E('Wistful','Affection-deep',C,C,24,24,48,12,-6,0,0,0,0,'cgray',0,'wistful, dreaming','proposed'),
+];
+
+function faceSVG(e,size){
+  const ink=COLORS[e.ink]||COLORS.white;
+  let accent=ink; if(e.name==='Suspicious')accent=COLORS.yellow;
+  let s='';
+  for(let i=0;i<2;i++){
+    const x=EYE_X[i],k=i===0?e.eA:e.eB,r=i===0?e.rA:e.rB;
+    if(k===C)s+=`<circle cx="${x}" cy="${EYE_Y}" r="${r}" fill="${ink}"/>`;
+    else if(k===D)s+=`<rect x="${x-22}" y="${EYE_Y-5}" width="44" height="10" rx="5" fill="${ink}"/>`;
+    else if(k===DL)s+=`<path d="M ${x-16} ${EYE_Y+6} Q ${x} ${EYE_Y-14} ${x+16} ${EYE_Y+6}" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`;
+    else if(k===TR){const g=i===0?1:-1;s+=`<path d="M ${x-14*g} ${EYE_Y-6} L ${x+12*g} ${EYE_Y+6}" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`;}
+  }
+  const dw=Math.min(160,Math.max(60,e.mw*1.5)),dh=Math.min(184,Math.max(14,e.mh*2));
+  const fill=e.hollow?'none':ink,stroke=e.hollow?ink:'none';
+  s+=`<rect x="${MC[0]-dw/2}" y="${MC[1]-dh/2}" width="${dw}" height="${dh}" rx="${Math.min(dh/2,24)}" fill="${fill}" stroke="${stroke}" stroke-width="7" transform="rotate(${e.tilt} ${MC[0]} ${MC[1]})"/>`;
+  if(e.bw>0){const by=116;s+=`<rect x="${233-e.bw/2}" y="${by-e.bh/2}" width="${e.bw}" height="${e.bh}" rx="${e.bh/2}" fill="${accent}" transform="rotate(${e.bt} 233 ${by})"/>`;}
+  if(e.blush)s+=`<circle cx="133" cy="165" r="9" fill="${BLUSH}"/><circle cx="333" cy="165" r="9" fill="${BLUSH}"/>`;
+  return `<svg viewBox="0 0 466 466" width="${size}" height="${size}"><circle cx="233" cy="233" r="231" fill="#000"/><circle cx="233" cy="233" r="229" fill="none" stroke="#1a1a1a" stroke-width="3"/>${s}</svg>`;
+}
+
+function specLine(e){
+  const eye={circle:'&#9679;',dash:'&#9516;',hidden:'none',delighted:'&#8743;',troubled:'\\/'}[e.eA]
+    +'&middot;'+{circle:'&#9679;',dash:'&#9516;',hidden:'none',delighted:'&#8743;',troubled:'\\/'}[e.eB];
+  const brow=e.bw>0?`brow ${e.bw}x${e.bh}${e.bt?' '+e.bt+'&deg;':''}`:'no brow';
+  return `eyes ${eye} r${e.rA}/${e.rB} &middot; mouth ${e.mw}&times;${e.mh}${e.tilt?' tilt '+e.tilt+'&deg;':''}${e.hollow?' hollow':''} &middot; ${brow}${e.blush?' &middot; blush':''}`;
+}
+
+let curFilter='all',curCat='all',curQ='';
+const cats=[...new Set(EX.map(e=>e.cat))];
+const chipsEl=document.getElementById('chips');
+cats.forEach(c=>{const s=document.createElement('span');s.className='chip';s.textContent=c;
+  s.dataset.cat=c;s.onclick=()=>{curCat=c;render();};chipsEl.appendChild(s);});
+document.querySelectorAll('.chip[data-filter]').forEach(ch=>{
+  ch.onclick=()=>{curFilter=ch.dataset.filter;
+    document.querySelectorAll('.chip[data-filter]').forEach(x=>x.classList.toggle('on',x===ch));render();};});
+document.getElementById('q').oninput=e=>{curQ=e.target.value.toLowerCase();render();};
+
+function render(){
+  const root=document.getElementById('root');root.innerHTML='';
+  const list=EX.filter(e=>{
+    if(curFilter!=='all'&&e.status!==curFilter)return false;
+    if(curCat!=='all'&&e.cat!==curCat)return false;
+    if(curQ&&!(e.name+' '+e.cat+' '+e.trig).toLowerCase().includes(curQ))return false;
+    return true;});
+  // group by category, preserving order
+  const order=[...new Set(list.map(e=>e.cat))];
+  order.forEach(cat=>{
+    const items=list.filter(e=>e.cat===cat);
+    const sec=document.createElement('div');sec.className='section';
+    sec.innerHTML=`<h2>${cat} <span class="count">(${items.length})</span></h2>`;
+    root.appendChild(sec);
+    const grid=document.createElement('div');grid.className='grid';
+    items.forEach(e=>{
+      const card=document.createElement('div');card.className='card';
+      card.innerHTML=`<div class="face">${faceSVG(e,120)}</div>
+        <div class="name">${e.name}</div>
+        <span class="badge ${e.status}">${e.status==='current'?'CURRENT':'PROPOSED'}</span>
+        <div class="spec">${specLine(e)}</div>
+        <div class="trig">${e.trig}</div>`;
+      grid.appendChild(card);});
+    root.appendChild(grid);});
+  // update cat chip highlight
+  document.querySelectorAll('.chip[data-cat]').forEach(x=>x.classList.toggle('on',x.dataset.cat===curCat));
+}
+render();
+</script>
+</body>
+</html>
